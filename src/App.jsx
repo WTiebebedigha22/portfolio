@@ -1,25 +1,125 @@
-import { useEffect, useMemo, useState } from 'react'
-import './styles.css'
+import React, { useEffect, useMemo, useState } from 'react';
+import './styles.css';
+import reiImage from './assets/rei.png';
+
+// Technology icons as SVG components
+const TechIcons = {
+  React: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="4" stroke="currentColor"/>
+      <ellipse cx="12" cy="12" rx="8" ry="4" stroke="currentColor"/>
+      <ellipse cx="12" cy="12" rx="4" ry="8" stroke="currentColor" transform="rotate(45, 12, 12)"/>
+    </svg>
+  ),
+  HTML: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
+    </svg>
+  ),
+  CSS: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
+    </svg>
+  ),
+  JavaScript: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M2 2h20v20H2V2zm12.8 10.2c-.4-.3-.8-.5-1.2-.6-.4-.1-.7-.2-1-.3-.3-.1-.5-.2-.8-.3-.3-.1-.5-.3-.7-.5-.2-.2-.3-.4-.5-.7-.1-.3-.2-.6-.2-1 0-.4.1-.8.3-1.1.2-.3.5-.6.9-.8.4-.2.8-.4 1.3-.5.5-.1 1-.1 1.6-.1.6 0 1.1.1 1.6.3.5.2.9.4 1.3.8.4.4.7.8.9 1.3h-2.1c-.2-.3-.4-.5-.7-.7-.3-.2-.6-.3-1-.3-.4 0-.8.1-1 .3-.2.2-.4.4-.4.7 0 .3.1.5.3.7.2.2.5.4.8.5.3.1.7.3 1.1.5.4.2.8.5 1.1.8.3.3.5.7.7 1.1.2.4.3.9.3 1.4 0 .5-.1 1-.3 1.4-.2.4-.5.8-.9 1.1-.4.3-.8.5-1.3.7-.5.2-1.1.3-1.7.3-.6 0-1.2-.1-1.7-.3-.5-.2-1-.4-1.4-.8-.4-.4-.7-.8-.9-1.3h2.1c.2.4.5.7.8.9.3.2.7.3 1.1.3.4 0 .8-.1 1-.3.2-.2.4-.4.4-.7 0-.3-.1-.5-.3-.7z"/>
+    </svg>
+  ),
+  Flutter: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+    </svg>
+  ),
+  'Cross-browser compatibility': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor"/>
+      <line x1="8" y1="20" x2="16" y2="20" stroke="currentColor"/>
+    </svg>
+  ),
+  'RESTful APIs': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+      <path d="M2 12h20" stroke="currentColor"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+  ),
+  'Application Security': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M12 12v-4" stroke="currentColor"/>
+      <circle cx="12" cy="16" r="1" fill="currentColor"/>
+    </svg>
+  ),
+  Deployment: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor"/>
+      <path d="M2 17l10 5 10-5" stroke="currentColor"/>
+      <path d="M2 12l10 5 10-5" stroke="currentColor"/>
+    </svg>
+  ),
+  'Code Review': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+      <path d="M14 2v6h6" stroke="currentColor"/>
+      <path d="M9 15l2 2 4-4" stroke="currentColor"/>
+    </svg>
+  ),
+  Git: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+      <path d="M22.5 11.5L12.5 1.5c-.6-.6-1.5-.6-2.1 0L1.5 10.4c-.6.6-.6 1.5 0 2.1l8.9 8.9c.6.6 1.5.6 2.1 0l8.9-8.9c.6-.6.6-1.5 0-2.1zm-10 8.9l-8.9-8.9 1.4-1.4 7.5 7.5-1.4 2.8zm3.5-3.5l-7.5-7.5 1.4-1.4 6.1 6.1 2.8-1.4-7.5 7.5-2.8-2.8z"/>
+    </svg>
+  ),
+  'Agile / Scrum': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" stroke="currentColor"/>
+      <path d="M12 6v6l4 2" stroke="currentColor"/>
+    </svg>
+  ),
+  Mentoring: () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor"/>
+      <circle cx="9" cy="7" r="4" stroke="currentColor"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor"/>
+    </svg>
+  ),
+  'Style Guides': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M4 4h16v16H4z" stroke="currentColor"/>
+      <path d="M8 8h8v2H8z" stroke="currentColor"/>
+      <path d="M8 12h6v2H8z" stroke="currentColor"/>
+    </svg>
+  ),
+  'Component Libraries': () => (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor"/>
+      <path d="M8 8h8v8H8z" stroke="currentColor"/>
+      <path d="M8 12h8" stroke="currentColor"/>
+      <path d="M12 8v8" stroke="currentColor"/>
+    </svg>
+  ),
+};
 
 function NavLink({ href, children }) {
   return (
     <a href={href} onClick={() => window.dispatchEvent(new CustomEvent('nav:link-click'))}>
       {children}
     </a>
-  )
+  );
 }
 
 const CONTENT = {
-
-  name: 'Ware Tiebebedigha',
-  eyebrow: 'Fullstack Game Developer / Mobile Application Developer',
-  heroHighlight: 'Mobile Application Developer',
+  name: 'Ware Dickson Tiebebedigha',
+  title: 'Fullstack Developer',
+  eyebrow: 'Fullstack Developer | Mobile Application Developer',
+  heroHighlight: 'Fullstack & Mobile Developer',
   heroCopy:
-    'Building mobile experiences with modern technologies. Focused on creating elegant solutions to complex problems.',
+    'Building responsive web and cross-platform mobile experiences with React and Flutter. Awarded Programmer of the Year at Wellspring University (2025).',
   stats: [
-    { num: '2+', label: 'Years building' },
-    { num: '5+', label: 'Projects shipped' },
-    { num: 'A11y', label: 'UX with accessibility' },
+    { num: '3+', label: 'Years building' },
+    { num: '10+', label: 'Projects shipped' },
+    { num: 'A11y', label: 'Accessibility-first' },
   ],
   projects: [
     {
@@ -46,7 +146,6 @@ const CONTENT = {
       liveHref: null,
       codeHref: 'https://github.com/WTiebebedigha22/Eventra',
     },
-
     {
       title: 'Water Quality Prediction',
       description:
@@ -63,19 +162,17 @@ const CONTENT = {
       liveHref: null,
       codeHref: 'https://github.com/WTiebebedigha22/Fraud-Detector-from-finical-documents',
     },
-
     {
       title: 'BAABFest',
       description:
-        'A website for festival management and event coordination with real-time updates and user engagement features.',
+        'A website for festival management and event coordination with real-time updates and user engagement features. Built as a contract project for Benin Art & Books Festival.',
       tags: ['React', 'Web Development', 'Event Management'],
       liveHref: null,
       codeHref: 'https://github.com/WTiebebedigha22/BAABFest',
     },
     {
       title: 'ProbeWork',
-      description:
-        'A React + Vite website.',
+      description: 'A React + Vite website.',
       tags: ['React', 'Vite', 'JavaScript', 'CSS'],
       liveHref: 'https://probework.vercel.app',
       codeHref: 'https://github.com/WTiebebedigha22/probework',
@@ -83,64 +180,113 @@ const CONTENT = {
     {
       title: 'BravelionHoldings',
       description:
-        'A React + Vite website/landing page for “Bravelion Holdings.”',
+        'A React + Vite website/landing page for "Bravelion Holdings." Contract project delivering clean, maintainable code.',
       tags: ['React', 'Vite', 'JavaScript', 'CSS'],
       liveHref: 'https://bravelion-holdings.vercel.app',
       codeHref: 'https://github.com/WTiebebedigha22/BravelionHoldings',
     },
   ],
   about: {
-    paragraphs: [
-      'Ware Tiebebedigha is a Fullstack Game Developer with a strong focus on mobile applications and interactive user experiences.',
-      'Currently learning Java, C#, React, Node.js, and MongoDB—working toward finishing his first 2D game. Fun fact: skilled artist and ambidextrous.',
+    title: 'Turning Ideas into Functional Designs',
+    subtitle: 'Creating Awesome Online Experiences',
+    description:
+      'I design captivating and user-friendly interfaces that transform concepts into tangible outcomes, emphasizing results-driven design.',
+    stats: [
+      { num: '3+', label: 'Years of Experience' },
+      { num: '10+', label: 'Projects Completed' },
+      { num: '8+', label: 'Satisfied Clients' },
     ],
-    points: [
-      { icon: '⚡', title: 'Mobile-first mindset', text: 'Building interfaces and experiences designed for real devices.' },
-      { icon: '🧠', title: 'Fullstack curiosity', text: 'From UI to APIs—preferring end-to-end understanding.' },
-      { icon: '🎮', title: 'Game development drive', text: 'Turning ideas into playable, interactive systems.' },
-    ],
-    quickFacts: {
-      location: 'Abuja, Nigeria',
-      focus: 'Mobile & fullstack/game development',
-      availability: 'GitHub status: I may be slow to respond',
+    testimonial: {
+      name: 'James Hilaron',
+      rating: 4.5,
+      text: 'Working with Ware was a fantastic experience. His designs were top-notch!',
     },
   },
   skills: {
-    frontend: ['React', 'Next.js', 'TypeScript', 'TailwindCSS', 'Redux', 'Bootstrap'],
-    backend: ['Node.js', 'Express', 'Python', 'Django', 'MongoDB'],
-    product: ['VS Code', 'Postman', 'Figma', 'GitHub', 'Vercel', 'Docker', 'CI/CD', 'Git', 'Linux'],
+    frontend: ['React', 'HTML', 'CSS', 'JavaScript', 'Flutter', 'Cross-browser compatibility'],
+    backend: ['RESTful APIs', 'Application Security', 'Deployment', 'Code Review'],
+    product: ['Git', 'Agile / Scrum', 'Mentoring', 'Style Guides', 'Component Libraries'],
   },
+  experience: [
+    {
+      role: 'Web Developer (Contract)',
+      period: 'Sep 2023 - Sep 2024',
+      company: 'Benin Art & Books Festival (BAABFest), Benin City, Edo',
+      achievements: [
+        'Built and maintained responsive websites using HTML, CSS, and JavaScript, ensuring consistent performance across browsers and devices.',
+        'Set up Git-based version control workflows to track changes and coordinate work across the project.',
+        'Hardened site security by addressing common vulnerabilities, reducing exposure to potential threats.',
+        'Defined shared style guides and component libraries used by the development team to maintain design consistency.',
+        'Improved site accessibility to meet usability standards for a broader range of users.',
+      ],
+    },
+    {
+      role: 'Mobile Application Developer (Internship)',
+      period: 'May 2025 - Oct 2025',
+      company: 'NeoCloud, Gwarinpa, FCT',
+      achievements: [
+        'Developed cross-platform iOS and Android apps using Flutter, contributing features from design through release.',
+        'Reviewed team code submissions, catching bugs and enforcing coding standards before merge.',
+        'Mentored junior developers on best practices and debugging techniques.',
+        'Worked cross-functionally with design and QA to scope, build, and ship new features on schedule.',
+        'Applied agile/sprint workflows to keep development on track and deliver iteratively.',
+      ],
+    },
+    {
+      role: 'Web Developer (Contract)',
+      period: 'Feb 2026 - Jul 2026',
+      company: 'Bravelion Holdings, Gwarinpa, FCT',
+      achievements: [
+        'Delivered clean, maintainable code for multiple client projects using React.',
+        'Migrated legacy interfaces to React components, improving maintainability and load performance.',
+        'Identified and fixed cross-browser inconsistencies to ensure a consistent client-facing experience.',
+        'Collaborated with clients and stakeholders to translate requirements into style guides and reusable components.',
+        'Applied secure coding practices to reduce risk of common web vulnerabilities.',
+      ],
+    },
+  ],
   contact: {
     email: 'wtiebebedigha1@gmail.com',
-    location: 'Abuja, Nigeria',
+    phone: '+23490-639-99255',
+    location: 'Port Harcourt, Rivers',
     github: 'https://github.com/WTiebebedigha22',
     linkedin: null,
     privacyLabel: null,
   },
-}
+};
 
 export default function App() {
-  const [navOpen, setNavOpen] = useState(false)
-  const year = useMemo(() => new Date().getFullYear(), [])
+  const [navOpen, setNavOpen] = useState(false);
+  const year = useMemo(() => new Date().getFullYear(), []);
 
   useEffect(() => {
-    const onLinkClick = () => setNavOpen(false)
-    window.addEventListener('nav:link-click', onLinkClick)
-    return () => window.removeEventListener('nav:link-click', onLinkClick)
-  }, [])
+    const onLinkClick = () => setNavOpen(false);
+    window.addEventListener('nav:link-click', onLinkClick);
+    return () => window.removeEventListener('nav:link-click', onLinkClick);
+  }, []);
 
   useEffect(() => {
     const onDocClick = (e) => {
-      const target = e.target
-      const toggle = document.querySelector('.nav-toggle')
-      const menu = document.getElementById('nav-menu')
-      if (!toggle || !menu) return
-      if (target instanceof Element && (toggle.contains(target) || menu.contains(target))) return
-      setNavOpen(false)
-    }
-    document.addEventListener('click', onDocClick)
-    return () => document.removeEventListener('click', onDocClick)
-  }, [])
+      const target = e.target;
+      const toggle = document.querySelector('.nav-toggle');
+      const menu = document.getElementById('nav-menu');
+      if (!toggle || !menu) return;
+      if (target instanceof Element && (toggle.contains(target) || menu.contains(target))) return;
+      setNavOpen(false);
+    };
+    document.addEventListener('click', onDocClick);
+    return () => document.removeEventListener('click', onDocClick);
+  }, []);
+
+  const renderSkillWithIcon = (skill) => {
+    const IconComponent = TechIcons[skill];
+    return (
+      <span className="chip-modern" key={skill}>
+        {IconComponent && <span className="chip-icon">{IconComponent()}</span>}
+        {skill}
+      </span>
+    );
+  };
 
   return (
     <>
@@ -155,7 +301,6 @@ export default function App() {
             <span className="brand-text">{CONTENT.name}</span>
           </a>
 
-
           <nav className="nav" aria-label="Primary">
             <button
               className="nav-toggle"
@@ -168,97 +313,65 @@ export default function App() {
             </button>
 
             <ul id="nav-menu" className="nav-menu" data-visible={navOpen}>
-              <li>
-                <NavLink href="#projects">Projects</NavLink>
-              </li>
-              <li>
-                <NavLink href="#about">About</NavLink>
-              </li>
-              <li>
-                <NavLink href="#skills">Skills</NavLink>
-              </li>
-              <li>
-                <NavLink href="#contact">Contact</NavLink>
-              </li>
+              <li><NavLink href="#projects">Projects</NavLink></li>
+              <li><NavLink href="#experience">Experience</NavLink></li>
+              <li><NavLink href="#about">About</NavLink></li>
+              <li><NavLink href="#skills">Skills</NavLink></li>
+              <li><NavLink href="#contact">Contact</NavLink></li>
             </ul>
           </nav>
 
-          <a className="cta" href="#contact">
-            Let’s talk
-          </a>
+          <a className="cta" href="#contact">Let's talk</a>
         </div>
       </header>
 
       <main id="main">
+        {/* Hero Section */}
         <section className="hero" id="top" aria-label="Intro">
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">{CONTENT.eyebrow}</p>
               <h1>
-                Crafting fast, elegant interfaces
-                <span className="highlight"> {CONTENT.heroHighlight}.</span>
+                {CONTENT.title}
+                <span className="highlight"> &amp; Mobile Developer</span>
               </h1>
               <p className="lede">{CONTENT.heroCopy}</p>
 
-
               <div className="hero-actions">
-                <a className="btn primary" href="#projects">
-                  View projects
-                </a>
-                <a className="btn ghost" href="#about">
-                  About me
-                </a>
+                <a className="btn primary" href="#projects">View projects</a>
+                <a className="btn ghost" href="#experience">Experience</a>
               </div>
 
               <div className="hero-stats" role="list" aria-label="Highlights">
-                <div className="stat" role="listitem">
-                  <div className="stat-num">3+</div>
-                  <div className="stat-label">Years coding</div>
-                </div>
-                <div className="stat" role="listitem">
-                  <div className="stat-num">10+</div>
-                  <div className="stat-label">Shipped features</div>
-                </div>
-                <div className="stat" role="listitem">
-                  <div className="stat-num">A11y</div>
-                  <div className="stat-label">First-class UX</div>
-                </div>
+                {CONTENT.stats.map((stat) => (
+                  <div className="stat" role="listitem" key={stat.label}>
+                    <div className="stat-num">{stat.num}</div>
+                    <div className="stat-label">{stat.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
             <div className="hero-visual" aria-hidden="true">
               <div className="glow" />
-              <div className="glass-card">
-                <div className="card-top">
-                  <div className="dot dot--red" />
-                  <div className="dot dot--yellow" />
-                  <div className="dot dot--green" />
-                </div>
-                <div className="card-body">
-                  <div className="mini-row">
-                    <div className="mini-pill" />
-                    <div className="mini-pill mini-pill--wide" />
-                  </div>
-                  <div className="mini-block" />
-                  <div className="mini-block mini-block--sm" />
-                  <div className="mini-grid">
-                    <div className="mini-tile" />
-                    <div className="mini-tile" />
-                    <div className="mini-tile" />
-                    <div className="mini-tile" />
-                  </div>
-                </div>
+              <div className="hero-image-wrapper">
+                <img 
+                  src={reiImage} 
+                  alt="Ware Tiebebedigha - Fullstack Developer" 
+                  className="hero-image"
+                />
               </div>
 
               <div className="floating">
-                <span className="float-label">Polished UI</span>
-                <span className="float-label">Fast builds</span>
-                <span className="float-label">Clean architecture</span>
+                <span className="float-label">React</span>
+                <span className="float-label">Flutter</span>
+                <span className="float-label">Fullstack</span>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Projects Section */}
         <section className="section" id="projects" aria-label="Projects">
           <div className="container">
             <div className="section-head">
@@ -270,7 +383,7 @@ export default function App() {
 
             <div className="grid cards">
               {CONTENT.projects.map((p, idx) => {
-                const mediaClass = idx === 1 ? 'card-media card-media--alt' : idx === 2 ? 'card-media card-media--third' : 'card-media'
+                const mediaClass = idx === 1 ? 'card-media card-media--alt' : idx === 2 ? 'card-media card-media--third' : 'card-media';
                 return (
                   <article className="card" key={p.title}>
                     <div className={mediaClass} aria-hidden="true" />
@@ -278,7 +391,6 @@ export default function App() {
                       <h3>{p.title}</h3>
                       <p className="muted">{p.description}</p>
                       <ul className="taglist" aria-label={`Tech stack for ${p.title}`}>
-
                         {p.tags.map((t) => (
                           <li key={t}>{t}</li>
                         ))}
@@ -287,124 +399,138 @@ export default function App() {
                         <a className="link" href={p.liveHref || '#'} aria-label={`${p.title} live link`}>
                           Live
                         </a>
-
                         <a className="link" href={p.codeHref} target="_blank" rel="noreferrer">
                           Code
                         </a>
                       </div>
-
-
                     </div>
                   </article>
-                )
+                );
               })}
             </div>
-
           </div>
         </section>
 
-        <section className="section section-alt" id="about" aria-label="About">
-          <div className="container about">
-            <div className="about-copy">
-              <h2>About</h2>
-              {CONTENT.about.paragraphs.map((text) => (
-                <p className="muted" key={text}>
-                  {text}
-                </p>
-              ))}
-
-              <div className="about-points" role="list">
-                {CONTENT.about.points.map((pt) => (
-                  <div className="point" role="listitem" key={pt.title}>
-                    <div className="point-icon" aria-hidden="true">
-                      {pt.icon}
-                    </div>
-                    <div>
-                      <div className="point-title">{pt.title}</div>
-                      <div className="point-text">{pt.text}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-
-            <aside className="about-panel" aria-label="Quick facts">
-              <div className="panel-inner">
-                <h3>Quick facts</h3>
-                <div className="kv">
-                  <div className="k">Location</div>
-                  <div className="v">{CONTENT.about.quickFacts.location}</div>
-                </div>
-                <div className="kv">
-                  <div className="k">Focus</div>
-                  <div className="v">{CONTENT.about.quickFacts.focus}</div>
-                </div>
-                <div className="kv">
-                  <div className="k">Availability</div>
-                  <div className="v">{CONTENT.about.quickFacts.availability}</div>
-                </div>
-                <a className="btn small primary" href="#contact">
-                  Contact
-                </a>
-                <p className="panel-note">Feel free to reach out—let’s build something great.</p>
-
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <section className="section" id="skills" aria-label="Skills">
+        {/* Experience Section */}
+        <section className="section section-alt" id="experience" aria-label="Experience">
           <div className="container">
             <div className="section-head">
-              <h2>Skills</h2>
-              <p className="section-sub">Tools I use to ship high-quality products.</p>
+              <h2>Experience</h2>
+              <p className="section-sub">
+                Contract and internship roles building responsive web and cross-platform mobile applications.
+              </p>
             </div>
 
-            <div className="grid skill-grid">
-              <div className="skill">
-                <div className="skill-title">Frontend</div>
-                <div className="skill-desc muted">Modern UI engineering and component-focused development.</div>
-                <div className="skill-tags">
-                  {CONTENT.skills.frontend.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
+            <div className="experience-list">
+              {CONTENT.experience.map((exp) => (
+                <div className="experience-card" key={exp.role}>
+                  <div className="exp-header">
+                    <div>
+                      <h3>{exp.role}</h3>
+                      <p className="exp-company">{exp.company}</p>
+                    </div>
+                    <span className="exp-period">{exp.period}</span>
+                  </div>
+                  <ul className="exp-achievements">
+                    {exp.achievements.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-              <div className="skill">
-                <div className="skill-title">Backend & APIs</div>
-                <div className="skill-desc muted">Building APIs, data flows, and backend services.</div>
-                <div className="skill-tags">
-                  {CONTENT.skills.backend.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="skill">
-                <div className="skill-title">Product craft</div>
-                <div className="skill-desc muted">Tooling and workflows that help ship reliably.</div>
-                <div className="skill-tags">
-                  {CONTENT.skills.product.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
-
           </div>
         </section>
 
-        <section className="section section-alt" id="contact" aria-label="Contact">
+        {/* About Section */}
+        <section className="section" id="about" aria-label="About">
+          <div className="container">
+            <div className="about-wrapper">
+              <div className="about-header">
+                <span className="about-badge">About Me</span>
+                <h2>{CONTENT.about.title}</h2>
+                <h3>{CONTENT.about.subtitle}</h3>
+                <p className="about-description">{CONTENT.about.description}</p>
+                <a className="btn primary" href="#contact">Let's Collaborate</a>
+              </div>
+
+              <div className="about-testimonial">
+                <div className="testimonial-card">
+                  <div className="testimonial-header">
+                    <span className="testimonial-name">{CONTENT.about.testimonial.name}</span>
+                    <span className="testimonial-rating">⭐ {CONTENT.about.testimonial.rating}</span>
+                  </div>
+                  <p className="testimonial-text">"{CONTENT.about.testimonial.text}"</p>
+                </div>
+              </div>
+
+              <div className="about-stats">
+                <div className="stat-block">
+                  <span className="stat-number">{CONTENT.about.stats[0].num}</span>
+                  <span className="stat-label-about">{CONTENT.about.stats[0].label}</span>
+                </div>
+                <div className="stat-divider" />
+                <div className="stat-block">
+                  <span className="stat-number">{CONTENT.about.stats[1].num}</span>
+                  <span className="stat-label-about">{CONTENT.about.stats[1].label}</span>
+                </div>
+                <div className="stat-divider" />
+                <div className="stat-block">
+                  <span className="stat-number">{CONTENT.about.stats[2].num}</span>
+                  <span className="stat-label-about">{CONTENT.about.stats[2].label}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Skills Section */}
+        <section className="section section-alt" id="skills" aria-label="Skills">
+          <div className="container">
+            <div className="skills-wrapper">
+              <div className="skills-header">
+                <span className="skills-badge">My Expertise</span>
+                <h2>A Path of Development &amp; Achievements</h2>
+                <p className="skills-description">
+                  Technologies and practices I use to ship high-quality products.
+                </p>
+              </div>
+
+              <div className="skills-grid-modern">
+                <div className="skill-card-modern">
+                  <h4>Frontend &amp; Mobile</h4>
+                  <p>Building responsive interfaces and cross-platform apps.</p>
+                  <div className="skill-tags-modern">
+                    {CONTENT.skills.frontend.map((s) => renderSkillWithIcon(s))}
+                  </div>
+                </div>
+
+                <div className="skill-card-modern">
+                  <h4>Backend &amp; Security</h4>
+                  <p>APIs, secure coding, and deployment practices.</p>
+                  <div className="skill-tags-modern">
+                    {CONTENT.skills.backend.map((s) => renderSkillWithIcon(s))}
+                  </div>
+                </div>
+
+                <div className="skill-card-modern">
+                  <h4>Product &amp; Collaboration</h4>
+                  <p>Version control, agile workflows, and team mentoring.</p>
+                  <div className="skill-tags-modern">
+                    {CONTENT.skills.product.map((s) => renderSkillWithIcon(s))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="section" id="contact" aria-label="Contact">
           <div className="container contact">
             <div className="contact-left">
               <h2>Contact</h2>
-              <p className="muted">Send a message and I’ll get back to you soon.</p>
+              <p className="muted">Send a message and I'll get back to you soon.</p>
 
               <div className="contact-cards">
                 <div className="contact-card">
@@ -412,6 +538,10 @@ export default function App() {
                   <a className="contact-value" href={`mailto:${CONTENT.contact.email}`}>
                     {CONTENT.contact.email}
                   </a>
+                </div>
+                <div className="contact-card">
+                  <div className="contact-label">Phone</div>
+                  <div className="contact-value">{CONTENT.contact.phone}</div>
                 </div>
                 <div className="contact-card">
                   <div className="contact-label">Location</div>
@@ -423,15 +553,14 @@ export default function App() {
                     <a href={CONTENT.contact.github} className="link" target="_blank" rel="noreferrer">
                       GitHub
                     </a>
-                    {CONTENT.contact.linkedin ? (
+                    {CONTENT.contact.linkedin && (
                       <a href={CONTENT.contact.linkedin} className="link" target="_blank" rel="noreferrer">
                         LinkedIn
                       </a>
-                    ) : null}
+                    )}
                   </div>
                 </div>
               </div>
-
             </div>
 
             <form
@@ -448,22 +577,14 @@ export default function App() {
                 </label>
                 <label>
                   <span className="sr-only">Email</span>
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email address"
-                    autoComplete="email"
-                    required
-                  />
+                  <input type="email" name="email" placeholder="Email address" autoComplete="email" required />
                 </label>
               </div>
               <label>
                 <span className="sr-only">Message</span>
                 <textarea name="message" rows="5" placeholder="What would you like to build?" required />
               </label>
-              <button className="btn primary" type="submit">
-                Send message
-              </button>
+              <button className="btn primary" type="submit">Send message</button>
               <p className="form-note muted">This is a static template—hook it to your backend or a form service.</p>
             </form>
           </div>
@@ -476,24 +597,16 @@ export default function App() {
             © <span>{year}</span> {CONTENT.name}
           </div>
           <div className="footer-links">
-            <a href="#top" className="link">
-              Back to top
-            </a>
-            {CONTENT.contact.privacyLabel ? (
+            <a href="#top" className="link">Back to top</a>
+            {CONTENT.contact.privacyLabel && (
               <>
-                <span className="dot-sep" aria-hidden="true">
-                  •
-                </span>
-                <a href={CONTENT.contact.privacyLabel} className="link">
-                  Privacy
-                </a>
+                <span className="dot-sep" aria-hidden="true">•</span>
+                <a href={CONTENT.contact.privacyLabel} className="link">Privacy</a>
               </>
-            ) : null}
+            )}
           </div>
         </div>
       </footer>
-
     </>
-  )
+  );
 }
-
