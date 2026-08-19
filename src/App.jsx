@@ -1,105 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import './styles.css';
 import reiImage from './assets/rei.png';
-
-// Technology icons as SVG components
-const TechIcons = {
-  React: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="4" stroke="currentColor"/>
-      <ellipse cx="12" cy="12" rx="8" ry="4" stroke="currentColor"/>
-      <ellipse cx="12" cy="12" rx="4" ry="8" stroke="currentColor" transform="rotate(45, 12, 12)"/>
-    </svg>
-  ),
-  HTML: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-      <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
-    </svg>
-  ),
-  CSS: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-      <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
-    </svg>
-  ),
-  JavaScript: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-      <path d="M2 2h20v20H2V2zm12.8 10.2c-.4-.3-.8-.5-1.2-.6-.4-.1-.7-.2-1-.3-.3-.1-.5-.2-.8-.3-.3-.1-.5-.3-.7-.5-.2-.2-.3-.4-.5-.7-.1-.3-.2-.6-.2-1 0-.4.1-.8.3-1.1.2-.3.5-.6.9-.8.4-.2.8-.4 1.3-.5.5-.1 1-.1 1.6-.1.6 0 1.1.1 1.6.3.5.2.9.4 1.3.8.4.4.7.8.9 1.3h-2.1c-.2-.3-.4-.5-.7-.7-.3-.2-.6-.3-1-.3-.4 0-.8.1-1 .3-.2.2-.4.4-.4.7 0 .3.1.5.3.7.2.2.5.4.8.5.3.1.7.3 1.1.5.4.2.8.5 1.1.8.3.3.5.7.7 1.1.2.4.3.9.3 1.4 0 .5-.1 1-.3 1.4-.2.4-.5.8-.9 1.1-.4.3-.8.5-1.3.7-.5.2-1.1.3-1.7.3-.6 0-1.2-.1-1.7-.3-.5-.2-1-.4-1.4-.8-.4-.4-.7-.8-.9-1.3h2.1c.2.4.5.7.8.9.3.2.7.3 1.1.3.4 0 .8-.1 1-.3.2-.2.4-.4.4-.7 0-.3-.1-.5-.3-.7z"/>
-    </svg>
-  ),
-  Flutter: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
-    </svg>
-  ),
-  'Cross-browser compatibility': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor"/>
-      <line x1="8" y1="20" x2="16" y2="20" stroke="currentColor"/>
-    </svg>
-  ),
-  'RESTful APIs': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
-      <path d="M2 12h20" stroke="currentColor"/>
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-    </svg>
-  ),
-  'Application Security': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="M12 12v-4" stroke="currentColor"/>
-      <circle cx="12" cy="16" r="1" fill="currentColor"/>
-    </svg>
-  ),
-  Deployment: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor"/>
-      <path d="M2 17l10 5 10-5" stroke="currentColor"/>
-      <path d="M2 12l10 5 10-5" stroke="currentColor"/>
-    </svg>
-  ),
-  'Code Review': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-      <path d="M14 2v6h6" stroke="currentColor"/>
-      <path d="M9 15l2 2 4-4" stroke="currentColor"/>
-    </svg>
-  ),
-  Git: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-      <path d="M22.5 11.5L12.5 1.5c-.6-.6-1.5-.6-2.1 0L1.5 10.4c-.6.6-.6 1.5 0 2.1l8.9 8.9c.6.6 1.5.6 2.1 0l8.9-8.9c.6-.6.6-1.5 0-2.1zm-10 8.9l-8.9-8.9 1.4-1.4 7.5 7.5-1.4 2.8zm3.5-3.5l-7.5-7.5 1.4-1.4 6.1 6.1 2.8-1.4-7.5 7.5-2.8-2.8z"/>
-    </svg>
-  ),
-  'Agile / Scrum': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="10" stroke="currentColor"/>
-      <path d="M12 6v6l4 2" stroke="currentColor"/>
-    </svg>
-  ),
-  Mentoring: () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor"/>
-      <circle cx="9" cy="7" r="4" stroke="currentColor"/>
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor"/>
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor"/>
-    </svg>
-  ),
-  'Style Guides': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 4h16v16H4z" stroke="currentColor"/>
-      <path d="M8 8h8v2H8z" stroke="currentColor"/>
-      <path d="M8 12h6v2H8z" stroke="currentColor"/>
-    </svg>
-  ),
-  'Component Libraries': () => (
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor"/>
-      <path d="M8 8h8v8H8z" stroke="currentColor"/>
-      <path d="M8 12h8" stroke="currentColor"/>
-      <path d="M12 8v8" stroke="currentColor"/>
-    </svg>
-  ),
-};
 
 function NavLink({ href, children }) {
   return (
@@ -203,7 +104,7 @@ const CONTENT = {
     },
   },
   skills: {
-    frontend: ['React', 'HTML', 'CSS', 'JavaScript', 'Flutter', 'Cross-browser compatibility'],
+    frontend: ['React', 'HTML', 'CSS', 'JavaScript', 'Flutter'],
     backend: ['RESTful APIs', 'Application Security', 'Deployment', 'Code Review'],
     product: ['Git', 'Agile / Scrum', 'Mentoring', 'Style Guides', 'Component Libraries'],
   },
@@ -247,13 +148,42 @@ const CONTENT = {
   ],
   contact: {
     email: 'wtiebebedigha1@gmail.com',
-    phone: '+23490-639-99255',
+    phone: '090-639-99255',
     location: 'Port Harcourt, Rivers',
     github: 'https://github.com/WTiebebedigha22',
     linkedin: null,
     privacyLabel: null,
   },
 };
+
+// --- Animation helper component ---
+function AnimatedSection({ children, className = '', delay = 0 }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setIsVisible(true), delay);
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [delay]);
+
+  return (
+    <div
+      ref={ref}
+      className={`animate-on-scroll ${isVisible ? 'visible' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 export default function App() {
   const [navOpen, setNavOpen] = useState(false);
@@ -277,6 +207,98 @@ export default function App() {
     document.addEventListener('click', onDocClick);
     return () => document.removeEventListener('click', onDocClick);
   }, []);
+
+  const TechIcons = {
+    React: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="4" stroke="currentColor"/>
+        <ellipse cx="12" cy="12" rx="8" ry="4" stroke="currentColor"/>
+        <ellipse cx="12" cy="12" rx="4" ry="8" stroke="currentColor" transform="rotate(45, 12, 12)"/>
+      </svg>
+    ),
+    HTML: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
+      </svg>
+    ),
+    CSS: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M4 2l1.5 18.5L12 22l6.5-1.5L20 2H4zm13.6 5.2H7.3l.3 3.6h9.8l-.4 4.8-4.9 1.4-5.2-1.4-.4-4.8h3.7l.3 2.2 2.1.6 2.1-.6.3-2.2H7l-.6-3.6h11.6l-.4 3.6z"/>
+      </svg>
+    ),
+    JavaScript: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M2 2h20v20H2V2zm12.8 10.2c-.4-.3-.8-.5-1.2-.6-.4-.1-.7-.2-1-.3-.3-.1-.5-.2-.8-.3-.3-.1-.5-.3-.7-.5-.2-.2-.3-.4-.5-.7-.1-.3-.2-.6-.2-1 0-.4.1-.8.3-1.1.2-.3.5-.6.9-.8.4-.2.8-.4 1.3-.5.5-.1 1-.1 1.6-.1.6 0 1.1.1 1.6.3.5.2.9.4 1.3.8.4.4.7.8.9 1.3h-2.1c-.2-.3-.4-.5-.7-.7-.3-.2-.6-.3-1-.3-.4 0-.8.1-1 .3-.2.2-.4.4-.4.7 0 .3.1.5.3.7.2.2.5.4.8.5.3.1.7.3 1.1.5.4.2.8.5 1.1.8.3.3.5.7.7 1.1.2.4.3.9.3 1.4 0 .5-.1 1-.3 1.4-.2.4-.5.8-.9 1.1-.4.3-.8.5-1.3.7-.5.2-1.1.3-1.7.3-.6 0-1.2-.1-1.7-.3-.5-.2-1-.4-1.4-.8-.4-.4-.7-.8-.9-1.3h2.1c.2.4.5.7.8.9.3.2.7.3 1.1.3.4 0 .8-.1 1-.3.2-.2.4-.4.4-.7 0-.3-.1-.5-.3-.7z"/>
+      </svg>
+    ),
+    Flutter: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+      </svg>
+    ),
+    'RESTful APIs': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+        <path d="M2 12h20" stroke="currentColor"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    ),
+    'Application Security': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 12v-4" stroke="currentColor"/>
+        <circle cx="12" cy="16" r="1" fill="currentColor"/>
+      </svg>
+    ),
+    Deployment: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor"/>
+        <path d="M2 17l10 5 10-5" stroke="currentColor"/>
+        <path d="M2 12l10 5 10-5" stroke="currentColor"/>
+      </svg>
+    ),
+    'Code Review': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+        <path d="M14 2v6h6" stroke="currentColor"/>
+        <path d="M9 15l2 2 4-4" stroke="currentColor"/>
+      </svg>
+    ),
+    Git: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+        <path d="M22.5 11.5L12.5 1.5c-.6-.6-1.5-.6-2.1 0L1.5 10.4c-.6.6-.6 1.5 0 2.1l8.9 8.9c.6.6 1.5.6 2.1 0l8.9-8.9c.6-.6.6-1.5 0-2.1zm-10 8.9l-8.9-8.9 1.4-1.4 7.5 7.5-1.4 2.8zm3.5-3.5l-7.5-7.5 1.4-1.4 6.1 6.1 2.8-1.4-7.5 7.5-2.8-2.8z"/>
+      </svg>
+    ),
+    'Agile / Scrum': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="10" stroke="currentColor"/>
+        <path d="M12 6v6l4 2" stroke="currentColor"/>
+      </svg>
+    ),
+    Mentoring: () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor"/>
+        <circle cx="9" cy="7" r="4" stroke="currentColor"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor"/>
+      </svg>
+    ),
+    'Style Guides': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M4 4h16v16H4z" stroke="currentColor"/>
+        <path d="M8 8h8v2H8z" stroke="currentColor"/>
+        <path d="M8 12h6v2H8z" stroke="currentColor"/>
+      </svg>
+    ),
+    'Component Libraries': () => (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="2" y="2" width="20" height="20" rx="2" stroke="currentColor"/>
+        <path d="M8 8h8v8H8z" stroke="currentColor"/>
+        <path d="M8 12h8" stroke="currentColor"/>
+        <path d="M12 8v8" stroke="currentColor"/>
+      </svg>
+    ),
+  };
 
   const renderSkillWithIcon = (skill) => {
     const IconComponent = TechIcons[skill];
@@ -329,7 +351,7 @@ export default function App() {
         {/* Hero Section */}
         <section className="hero" id="top" aria-label="Intro">
           <div className="container hero-grid">
-            <div className="hero-copy">
+            <AnimatedSection className="hero-copy" delay={100}>
               <p className="eyebrow">{CONTENT.eyebrow}</p>
               <h1>
                 {CONTENT.title}
@@ -350,9 +372,9 @@ export default function App() {
                   </div>
                 ))}
               </div>
-            </div>
+            </AnimatedSection>
 
-            <div className="hero-visual" aria-hidden="true">
+            <AnimatedSection className="hero-visual" delay={300}>
               <div className="glow" />
               <div className="hero-image-wrapper">
                 <img 
@@ -367,25 +389,25 @@ export default function App() {
                 <span className="float-label">Flutter</span>
                 <span className="float-label">Fullstack</span>
               </div>
-            </div>
+            </AnimatedSection>
           </div>
         </section>
 
         {/* Projects Section */}
         <section className="section" id="projects" aria-label="Projects">
           <div className="container">
-            <div className="section-head">
+            <AnimatedSection className="section-head">
               <h2>Projects</h2>
               <p className="section-sub">
                 A selection of work—each designed for clarity, speed, and real-world usefulness.
               </p>
-            </div>
+            </AnimatedSection>
 
             <div className="grid cards">
               {CONTENT.projects.map((p, idx) => {
                 const mediaClass = idx === 1 ? 'card-media card-media--alt' : idx === 2 ? 'card-media card-media--third' : 'card-media';
                 return (
-                  <article className="card" key={p.title}>
+                  <AnimatedSection key={p.title} className="card" delay={idx * 100}>
                     <div className={mediaClass} aria-hidden="true" />
                     <div className="card-content">
                       <h3>{p.title}</h3>
@@ -404,7 +426,7 @@ export default function App() {
                         </a>
                       </div>
                     </div>
-                  </article>
+                  </AnimatedSection>
                 );
               })}
             </div>
@@ -414,16 +436,16 @@ export default function App() {
         {/* Experience Section */}
         <section className="section section-alt" id="experience" aria-label="Experience">
           <div className="container">
-            <div className="section-head">
+            <AnimatedSection className="section-head">
               <h2>Experience</h2>
               <p className="section-sub">
                 Contract and internship roles building responsive web and cross-platform mobile applications.
               </p>
-            </div>
+            </AnimatedSection>
 
             <div className="experience-list">
-              {CONTENT.experience.map((exp) => (
-                <div className="experience-card" key={exp.role}>
+              {CONTENT.experience.map((exp, idx) => (
+                <AnimatedSection key={exp.role} className="experience-card" delay={idx * 150}>
                   <div className="exp-header">
                     <div>
                       <h3>{exp.role}</h3>
@@ -436,7 +458,7 @@ export default function App() {
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </div>
+                </AnimatedSection>
               ))}
             </div>
           </div>
@@ -446,15 +468,15 @@ export default function App() {
         <section className="section" id="about" aria-label="About">
           <div className="container">
             <div className="about-wrapper">
-              <div className="about-header">
+              <AnimatedSection className="about-header" delay={100}>
                 <span className="about-badge">About Me</span>
                 <h2>{CONTENT.about.title}</h2>
                 <h3>{CONTENT.about.subtitle}</h3>
                 <p className="about-description">{CONTENT.about.description}</p>
                 <a className="btn primary" href="#contact">Let's Collaborate</a>
-              </div>
+              </AnimatedSection>
 
-              <div className="about-testimonial">
+              <AnimatedSection className="about-testimonial" delay={200}>
                 <div className="testimonial-card">
                   <div className="testimonial-header">
                     <span className="testimonial-name">{CONTENT.about.testimonial.name}</span>
@@ -462,9 +484,9 @@ export default function App() {
                   </div>
                   <p className="testimonial-text">"{CONTENT.about.testimonial.text}"</p>
                 </div>
-              </div>
+              </AnimatedSection>
 
-              <div className="about-stats">
+              <AnimatedSection className="about-stats" delay={300}>
                 <div className="stat-block">
                   <span className="stat-number">{CONTENT.about.stats[0].num}</span>
                   <span className="stat-label-about">{CONTENT.about.stats[0].label}</span>
@@ -479,7 +501,7 @@ export default function App() {
                   <span className="stat-number">{CONTENT.about.stats[2].num}</span>
                   <span className="stat-label-about">{CONTENT.about.stats[2].label}</span>
                 </div>
-              </div>
+              </AnimatedSection>
             </div>
           </div>
         </section>
@@ -488,38 +510,38 @@ export default function App() {
         <section className="section section-alt" id="skills" aria-label="Skills">
           <div className="container">
             <div className="skills-wrapper">
-              <div className="skills-header">
+              <AnimatedSection className="skills-header">
                 <span className="skills-badge">My Expertise</span>
                 <h2>A Path of Development &amp; Achievements</h2>
                 <p className="skills-description">
                   Technologies and practices I use to ship high-quality products.
                 </p>
-              </div>
+              </AnimatedSection>
 
               <div className="skills-grid-modern">
-                <div className="skill-card-modern">
+                <AnimatedSection className="skill-card-modern" delay={100}>
                   <h4>Frontend &amp; Mobile</h4>
                   <p>Building responsive interfaces and cross-platform apps.</p>
                   <div className="skill-tags-modern">
                     {CONTENT.skills.frontend.map((s) => renderSkillWithIcon(s))}
                   </div>
-                </div>
+                </AnimatedSection>
 
-                <div className="skill-card-modern">
+                <AnimatedSection className="skill-card-modern" delay={200}>
                   <h4>Backend &amp; Security</h4>
                   <p>APIs, secure coding, and deployment practices.</p>
                   <div className="skill-tags-modern">
                     {CONTENT.skills.backend.map((s) => renderSkillWithIcon(s))}
                   </div>
-                </div>
+                </AnimatedSection>
 
-                <div className="skill-card-modern">
+                <AnimatedSection className="skill-card-modern" delay={300}>
                   <h4>Product &amp; Collaboration</h4>
                   <p>Version control, agile workflows, and team mentoring.</p>
                   <div className="skill-tags-modern">
                     {CONTENT.skills.product.map((s) => renderSkillWithIcon(s))}
                   </div>
-                </div>
+                </AnimatedSection>
               </div>
             </div>
           </div>
@@ -528,7 +550,7 @@ export default function App() {
         {/* Contact Section */}
         <section className="section" id="contact" aria-label="Contact">
           <div className="container contact">
-            <div className="contact-left">
+            <AnimatedSection className="contact-left" delay={100}>
               <h2>Contact</h2>
               <p className="muted">Send a message and I'll get back to you soon.</p>
 
@@ -561,32 +583,33 @@ export default function App() {
                   </div>
                 </div>
               </div>
-            </div>
+            </AnimatedSection>
 
-            <form
-              className="contact-form"
-              action="#"
-              method="post"
-              aria-label="Contact form"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <div className="form-row">
+            <AnimatedSection className="contact-form-wrapper" delay={200}>
+              <form
+                className="contact-form"
+                action="#"
+                method="post"
+                aria-label="Contact form"
+                onSubmit={(e) => e.preventDefault()}
+              >
+                <div className="form-row">
+                  <label>
+                    <span className="sr-only">Name</span>
+                    <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
+                  </label>
+                  <label>
+                    <span className="sr-only">Email</span>
+                    <input type="email" name="email" placeholder="Email address" autoComplete="email" required />
+                  </label>
+                </div>
                 <label>
-                  <span className="sr-only">Name</span>
-                  <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
+                  <span className="sr-only">Message</span>
+                  <textarea name="message" rows="5" placeholder="What would you like to build?" required />
                 </label>
-                <label>
-                  <span className="sr-only">Email</span>
-                  <input type="email" name="email" placeholder="Email address" autoComplete="email" required />
-                </label>
-              </div>
-              <label>
-                <span className="sr-only">Message</span>
-                <textarea name="message" rows="5" placeholder="What would you like to build?" required />
-              </label>
-              <button className="btn primary" type="submit">Send message</button>
-              <p className="form-note muted">This is a static template—hook it to your backend or a form service.</p>
-            </form>
+                <button className="btn primary" type="submit">Send message</button>
+              </form>
+            </AnimatedSection>
           </div>
         </section>
       </main>
