@@ -4,12 +4,9 @@ import './profile-updates.css';
 
 const LINKEDIN = 'https://www.linkedin.com/in/ware-tiebebedigha-526883246/';
 const GITHUB = 'https://github.com/WTiebebedigha22';
-const FREECODECAMP = 'https://www.freecodecamp.org/rei_zenin';
 const CPN_CERTIFICATE = 'https://drive.google.com/file/d/1qcUU6nFq1wLWSxlllDzZl4umm0R2PvdZ/view?usp=drive_link';
-
 const categories = ['All work', 'Apps', 'Web', 'Games', 'AI & data'];
 
-// A hand-picked cross-section of public repositories, grouped by the kind of work.
 const projects = [
   { name: 'CycleSync', repo: 'pcos_tracker', category: 'Apps', type: 'Health · Mobile app', description: 'A Flutter companion for PCOS and cycle tracking, with symptom, medication, hydration, and mood tools.', tech: 'Flutter · Supabase', art: 'cycle', feature: true },
   { name: 'Eventra', repo: 'Eventra', category: 'Apps', type: 'Events · Mobile app', description: 'A Flutter app connecting event planners and vendors with people looking to bring an event to life.', tech: 'Flutter · Firebase', art: 'eventra' },
@@ -29,30 +26,14 @@ const projects = [
   { name: 'Fraud Detector', repo: 'Fraud-Detector-from-finical-documents', category: 'AI & data', type: 'Machine learning · Research', description: 'An LSTM-based exploration of fraud detection in financial documents and transactions.', tech: 'Python · LSTM', art: 'fraud' },
 ];
 
-const Arrow = ({ diagonal = false }) => (
-  <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">
-    {diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M3 10h13m-5-5 5 5-5 5" />}
-  </svg>
-);
-
-function ProjectCard({ project, index }) {
-  return (
-    <article className={`project-card ${project.feature ? 'project-card--feature' : ''}`}>
-      <a className={`project-art art--${project.art}`} href={`${GITHUB}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>
-        <span className="art-kicker">WT / PROJECT {String(index + 1).padStart(2, '0')}</span>
-        <span className="art-title">{project.name}</span>
-        <span className="art-label">{project.type}</span>
-        <span className="art-shape" aria-hidden="true" />
-        <span className="art-go"><Arrow diagonal /></span>
-      </a>
-      <div className="project-meta">
-        <div className="project-title-row"><h3>{project.name}</h3><span>{project.category}</span></div>
-        <p>{project.description}</p>
-        <div className="project-bottom"><span>{project.tech}</span><a href={`${GITHUB}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`${project.name} repository on GitHub`}>VIEW PROJECT <Arrow diagonal /></a></div>
-      </div>
-    </article>
-  );
-}
+const certifications = [
+  { title: 'CPN Certification', issuer: 'CPN', year: '2026', href: CPN_CERTIFICATE, action: 'VIEW CERTIFICATE' },
+  { title: 'Scientific Computing with Python', issuer: 'freeCodeCamp', href: 'https://www.freecodecamp.org/certification/rei_zenin/scientific-computing-with-python-v7' },
+  { title: 'Data Visualization', issuer: 'freeCodeCamp', href: 'https://www.freecodecamp.org/certification/rei_zenin/data-visualization' },
+  { title: 'Responsive Web Design', issuer: 'freeCodeCamp', href: 'https://www.freecodecamp.org/certification/rei_zenin/responsive-web-design' },
+  { title: 'JavaScript Algorithms and Data Structures (V8)', issuer: 'freeCodeCamp', href: 'https://www.freecodecamp.org/certification/rei_zenin/javascript-algorithms-and-data-structures-v8' },
+  { title: 'Front End Development Libraries', issuer: 'freeCodeCamp', href: 'https://www.freecodecamp.org/certification/rei_zenin/front-end-development-libraries' },
+];
 
 const experience = [
   { role: 'Web Developer · Contract', company: 'Bravelion Holdings', date: '2026', detail: 'Designed, developed, and refined corporate websites using React, building responsive interfaces, reusable components, and polished digital experiences aligned with business objectives.' },
@@ -61,10 +42,16 @@ const experience = [
   { role: 'IT Support Intern', company: 'Delta Broadcasting Station, Warri', date: '2023', detail: 'Provided technical support and troubleshooting for IT equipment, assisted with device maintenance and software updates, and contributed to updating and maintaining website content.' },
 ];
 
-const certifications = [
-  { title: 'CPN Certification', issuer: 'CPN', year: '2026', href: CPN_CERTIFICATE, action: 'VIEW CERTIFICATE' },
-  { title: 'freeCodeCamp Profile & Certificates', issuer: 'freeCodeCamp', year: 'View profile', href: FREECODECAMP, action: 'VIEW PROFILE' },
-];
+const Arrow = ({ diagonal = false }) => <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">{diagonal ? <path d="M5 15 15 5M6 5h9v9" /> : <path d="M3 10h13m-5-5 5 5-5 5" />}</svg>;
+
+function ProjectCard({ project, index }) {
+  return <article className={`project-card ${project.feature ? 'project-card--feature' : ''}`}>
+    <a className={`project-art art--${project.art}`} href={`${GITHUB}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`View ${project.name} source on GitHub`}>
+      <span className="art-kicker">WT / PROJECT {String(index + 1).padStart(2, '0')}</span><span className="art-title">{project.name}</span><span className="art-label">{project.type}</span><span className="art-shape" aria-hidden="true"/><span className="art-go"><Arrow diagonal/></span>
+    </a>
+    <div className="project-meta"><div className="project-title-row"><h3>{project.name}</h3><span>{project.category}</span></div><p>{project.description}</p><div className="project-bottom"><span>{project.tech}</span><a href={`${GITHUB}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`${project.name} repository on GitHub`}>VIEW PROJECT <Arrow diagonal/></a></div></div>
+  </article>;
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,44 +60,40 @@ export default function App() {
   const year = new Date().getFullYear();
   const filteredProjects = activeCategory === 'All work' ? projects : projects.filter((project) => project.category === activeCategory);
 
-  return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header"><div className="header-inner">
-        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Ware Tiebebedigha, home"><span className="wordmark-symbol">W<span>.</span></span><span className="wordmark-name">Ware Tiebebedigha</span></a>
-        <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
-        <nav id="primary-nav" className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>Selected work <span>01</span></a><a href="#about" onClick={closeMenu}>About <span>02</span></a><a href="#experience" onClick={closeMenu}>Experience <span>03</span></a><a href="#certifications" onClick={closeMenu}>Certifications <span>04</span></a><a className="nav-social" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a>
-        </nav>
-      </div></header>
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><div className="header-inner">
+      <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Ware Tiebebedigha, home"><span className="wordmark-symbol">W<span>.</span></span><span className="wordmark-name">Ware Tiebebedigha</span></a>
+      <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
+      <nav id="primary-nav" className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+        <a href="#work" onClick={closeMenu}>Selected work <span>01</span></a><a href="#about" onClick={closeMenu}>About <span>02</span></a><a href="#experience" onClick={closeMenu}>Experience <span>03</span></a><a href="#certifications" onClick={closeMenu}>Certifications <span>04</span></a><a className="nav-social" href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal/></a>
+      </nav>
+    </div></header>
 
-      <main id="main">
-        <section className="hero page-wrap" id="top" aria-labelledby="hero-title">
-          <div className="hero-topline"><span><i className="availability-dot" /> DEVELOPER / CREATIVE THINKER</span><span>PORT HARCOURT, NIGERIA <b>·</b> {year}</span></div>
-          <div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br />digital <em>things</em><br /><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Developer, curious mind, and all-round maker. I build web and mobile experiences that bring ideas to life.</p><a className="hero-cta" href="#work">TAKE A LOOK AROUND <span>↓</span></a></div>
-          <div className="hero-decoration" aria-hidden="true"><span className="deco-sun"/><span className="deco-note">GOOD IDEAS<br/>GET MADE.</span><span className="deco-number">01—16</span></div>
-          <div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
-        </section>
+    <main id="main">
+      <section className="hero page-wrap" id="top" aria-labelledby="hero-title">
+        <div className="hero-topline"><span><i className="availability-dot"/> DEVELOPER / CREATIVE THINKER</span><span>PORT HARCOURT, NIGERIA <b>·</b> {year}</span></div>
+        <div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br/>digital <em>things</em><br/><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Developer, curious mind, and all-round maker. I build web and mobile experiences that bring ideas to life.</p><a className="hero-cta" href="#work">TAKE A LOOK AROUND <span>↓</span></a></div>
+        <div className="hero-decoration" aria-hidden="true"><span className="deco-sun"/><span className="deco-note">GOOD IDEAS<br/>GET MADE.</span><span className="deco-number">01—16</span></div><div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
+      </section>
 
-        <section className="work-section page-wrap" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><div><p className="eyebrow">A SELECTION OF THINGS I’VE MADE <span>✳</span></p><h2 id="work-title">Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">Ideas, experiments, and products<br/>built with purpose and a little play.</p></div>
-          <div className="category-bar" role="group" aria-label="Filter projects by category">{categories.map((category) => <button key={category} className={activeCategory === category ? 'category-button is-active' : 'category-button'} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}<span>{category === 'All work' ? projects.length : projects.filter((project) => project.category === category).length}</span></button>)}</div>
-          <div className="project-grid" aria-live="polite">{filteredProjects.map((project) => <ProjectCard key={project.repo} project={project} index={projects.indexOf(project)} />)}</div>
-          <a className="all-work-link" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">THERE’S MORE WHERE THAT CAME FROM <Arrow diagonal /></a>
-        </section>
+      <section className="work-section page-wrap" id="work" aria-labelledby="work-title">
+        <div className="section-heading"><div><p className="eyebrow">A SELECTION OF THINGS I’VE MADE <span>✳</span></p><h2 id="work-title">Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">Ideas, experiments, and products<br/>built with purpose and a little play.</p></div>
+        <div className="category-bar" role="group" aria-label="Filter projects by category">{categories.map((category) => <button key={category} className={activeCategory === category ? 'category-button is-active' : 'category-button'} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}<span>{category === 'All work' ? projects.length : projects.filter((project) => project.category === category).length}</span></button>)}</div>
+        <div className="project-grid" aria-live="polite">{filteredProjects.map((project) => <ProjectCard key={project.repo} project={project} index={projects.indexOf(project)}/>)}</div><a className="all-work-link" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">THERE’S MORE WHERE THAT CAME FROM <Arrow diagonal/></a>
+      </section>
 
-        <section className="about-section" id="about" aria-labelledby="about-title"><div className="page-wrap about-layout">
-          <div className="about-intro"><p className="eyebrow">A LITTLE ABOUT ME <span>02</span></p><h2 id="about-title">I like making<br/>useful things<br/><em>feel special.</em></h2><p className="about-copy">I’m a software developer driven by the process of turning ideas into practical, well-crafted digital experiences. From responsive web platforms and cross-platform mobile applications to interactive games and machine learning experiments, I enjoy exploring the full spectrum of software development.</p><p className="about-copy">I work across frontend and backend technologies, building with an eye for usability, performance, and maintainability. Whether I’m developing a product from scratch, integrating APIs, designing application architecture, or deploying a solution, I enjoy making technology work for people.</p><a className="text-link" href={LINKEDIN} target="_blank" rel="noreferrer">LET’S CONNECT ON LINKEDIN <Arrow diagonal /></a></div>
-          <div className="about-details"><div className="detail-block"><span className="detail-label">THE KIND OF THINGS I BUILD</span><p>Websites & full-stack digital products<br/>Cross-platform mobile applications<br/>Games & interactive experiences<br/>AI, machine learning & data-driven projects<br/>Backend systems & API integrations<br/>Deployment & application infrastructure</p></div><div className="detail-block"><span className="detail-label">TOOLS IN MY EVERYDAY</span><div className="skill-cloud"><span>React</span><span>JavaScript</span><span>TypeScript</span><span>Flutter</span><span>Dart</span><span>Node.js</span><span>Firebase</span><span>Supabase</span><span>Python</span><span>HTML</span><span>CSS</span><span>Git</span></div></div><div className="detail-block award-block"><span className="detail-label">A NICE MILESTONE</span><p>Programmer of the Year<br/><strong>Wellspring University · 2025</strong></p><span className="award-star" aria-hidden="true">✳</span></div></div>
-        </div></section>
+      <section className="about-section" id="about" aria-labelledby="about-title"><div className="page-wrap about-layout">
+        <div className="about-intro"><p className="eyebrow">A LITTLE ABOUT ME <span>02</span></p><h2 id="about-title">I like making<br/>useful things<br/><em>feel special.</em></h2><p className="about-copy">I’m a software developer driven by the process of turning ideas into practical, well-crafted digital experiences. From responsive web platforms and cross-platform mobile applications to interactive games and machine learning experiments, I enjoy exploring the full spectrum of software development.</p><p className="about-copy">I work across frontend and backend technologies, building with an eye for usability, performance, and maintainability. Whether I’m developing a product from scratch, integrating APIs, designing application architecture, or deploying a solution, I enjoy making technology work for people.</p><a className="text-link" href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/" target="_blank" rel="noreferrer">LET’S CONNECT ON LINKEDIN <Arrow diagonal/></a></div>
+        <div className="about-details"><div className="detail-block"><span className="detail-label">THE KIND OF THINGS I BUILD</span><p>Websites & full-stack digital products<br/>Cross-platform mobile applications<br/>Games & interactive experiences<br/>AI, machine learning & data-driven projects<br/>Backend systems & API integrations<br/>Deployment & application infrastructure</p></div><div className="detail-block"><span className="detail-label">TOOLS IN MY EVERYDAY</span><div className="skill-cloud">{['React','JavaScript','TypeScript','Flutter','Dart','Node.js','Firebase','Supabase','Python','HTML','CSS','Git'].map((skill) => <span key={skill}>{skill}</span>)}</div></div><div className="detail-block award-block"><span className="detail-label">A NICE MILESTONE</span><p>Programmer of the Year<br/><strong>Wellspring University · 2025</strong></p><span className="award-star" aria-hidden="true">✳</span></div></div>
+      </div></section>
 
-        <section className="experience-section page-wrap" id="experience" aria-labelledby="experience-title"><div className="section-heading experience-heading"><div><p className="eyebrow">GOOD PEOPLE, GOOD WORK <span>03</span></p><h2 id="experience-title">A little history<span className="heading-period">.</span></h2></div><p className="section-aside">Learning by building,<br/>solving real problems, and turning ideas into working digital experiences.</p></div><div className="timeline">{experience.map((item) => <article className="timeline-item" key={item.company}><span className="timeline-date">{item.date}</span><div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><p className="timeline-detail">{item.detail}</p></div><span className="timeline-mark" aria-hidden="true">↗</span></article>)}</div></section>
+      <section className="experience-section page-wrap" id="experience" aria-labelledby="experience-title"><div className="section-heading experience-heading"><div><p className="eyebrow">GOOD PEOPLE, GOOD WORK <span>03</span></p><h2 id="experience-title">A little history<span className="heading-period">.</span></h2></div><p className="section-aside">Learning by building,<br/>solving real problems, and turning ideas into working digital experiences.</p></div><div className="timeline">{experience.map((item) => <article className="timeline-item" key={item.company}><span className="timeline-date">{item.date}</span><div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><p className="timeline-detail">{item.detail}</p></div><span className="timeline-mark" aria-hidden="true">↗</span></article>)}</div></section>
 
-        <section className="certifications-section" id="certifications" aria-labelledby="certifications-title"><div className="page-wrap certifications-layout"><div><p className="eyebrow">LEARNING & CREDENTIALS <span>04</span></p><h2 id="certifications-title">Certifications<span className="heading-period">.</span></h2><p className="certifications-intro">Credentials and learning milestones.</p></div><div className="certification-list">{certifications.map((certification) => <article className="certification-card" key={certification.title}><span className="certification-icon" aria-hidden="true">✳</span><div className="certification-copy"><h3>{certification.title}</h3><p>{certification.issuer} <span>·</span> {certification.year}</p></div><a href={certification.href} target="_blank" rel="noreferrer">{certification.action} <Arrow diagonal /></a></article>)}</div></div></section>
+      <section className="certifications-section" id="certifications" aria-labelledby="certifications-title"><div className="page-wrap certifications-layout"><div><p className="eyebrow">LEARNING & CREDENTIALS <span>04</span></p><h2 id="certifications-title">Certifications<span className="heading-period">.</span></h2><p className="certifications-intro">Credentials and learning milestones.</p></div><div className="certification-list">{certifications.map((certification) => <article className="certification-card" key={certification.title}><span className="certification-icon" aria-hidden="true">✳</span><div className="certification-copy"><h3>{certification.title}</h3><p>{certification.issuer}{certification.year && <> <span>·</span> {certification.year}</>}</p></div><a href={certification.href} target="_blank" rel="noreferrer">{certification.action || 'VIEW CERTIFICATE'} <Arrow diagonal/></a></article>)}</div></div></section>
 
-        <section className="contact-section" id="contact"><div className="page-wrap contact-inner"><p className="eyebrow">GOT A GOOD ONE? <span>✳</span></p><h2>Let’s make<br/><em>something.</em></h2><div className="contact-bottom"><a className="contact-email" href="mailto:wtiebebedigha1@gmail.com">wtiebebedigha1@gmail.com <Arrow diagonal /></a><p>Open to thoughtful projects<br/>and good conversations.</p></div><div className="contact-socials"><a href={LINKEDIN} target="_blank" rel="noreferrer">LINKEDIN <Arrow diagonal /></a><a href={GITHUB} target="_blank" rel="noreferrer">GITHUB <Arrow diagonal /></a><a href="mailto:wtiebebedigha1@gmail.com">EMAIL <Arrow diagonal /></a></div></div></section>
-      </main>
-      <footer className="site-footer page-wrap"><a className="footer-mark" href="#top">W<span>.</span></a><span>MADE WITH CURIOSITY & CARE</span><span>© {year} WARE TIEBEBEDIGHA</span><a href="#top">BACK TO TOP ↑</a></footer>
-    </>
-  );
+      <section className="contact-section" id="contact"><div className="page-wrap contact-inner"><p className="eyebrow">GOT A GOOD ONE? <span>✳</span></p><h2>Let’s make<br/><em>something.</em></h2><div className="contact-bottom"><a className="contact-email" href="mailto:wtiebebedigha1@gmail.com">wtiebebedigha1@gmail.com <Arrow diagonal/></a><p>Open to thoughtful projects<br/>and good conversations.</p></div><div className="contact-socials"><a href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/" target="_blank" rel="noreferrer">LINKEDIN <Arrow diagonal/></a><a href={GITHUB} target="_blank" rel="noreferrer">GITHUB <Arrow diagonal/></a><a href="mailto:wtiebebedigha1@gmail.com">EMAIL <Arrow diagonal/></a></div></div></section>
+    </main>
+    <footer className="site-footer page-wrap"><a className="footer-mark" href="#top">W<span>.</span></a><span>MADE WITH CURIOSITY & CARE</span><span>© {year} WARE TIEBEBEDIGHA</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </>;
 }
