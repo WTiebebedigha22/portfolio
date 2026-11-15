@@ -4,6 +4,8 @@ import './profile-updates.css';
 
 const LINKEDIN = 'https://www.linkedin.com/in/ware-tiebebedigha-526883246/';
 const GITHUB = 'https://github.com/WTiebebedigha22';
+const FREECODECAMP = 'https://www.freecodecamp.org/rei_zenin';
+const CPN_CERTIFICATE = 'https://drive.google.com/file/d/1qcUU6nFq1wLWSxlllDzZl4umm0R2PvdZ/view?usp=drive_link';
 
 const categories = ['All work', 'Apps', 'Web', 'Games', 'AI & data'];
 
@@ -59,6 +61,11 @@ const experience = [
   { role: 'IT Support Intern', company: 'Delta Broadcasting Station, Warri', date: '2023', detail: 'Provided technical support and troubleshooting for IT equipment, assisted with device maintenance and software updates, and contributed to updating and maintaining website content.' },
 ];
 
+const certifications = [
+  { title: 'CPN Certification', issuer: 'CPN', year: '2026', href: CPN_CERTIFICATE, action: 'VIEW CERTIFICATE' },
+  { title: 'freeCodeCamp Profile & Certificates', issuer: 'freeCodeCamp', year: 'View profile', href: FREECODECAMP, action: 'VIEW PROFILE' },
+];
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All work');
@@ -99,7 +106,7 @@ export default function App() {
 
         <section className="experience-section page-wrap" id="experience" aria-labelledby="experience-title"><div className="section-heading experience-heading"><div><p className="eyebrow">GOOD PEOPLE, GOOD WORK <span>03</span></p><h2 id="experience-title">A little history<span className="heading-period">.</span></h2></div><p className="section-aside">Learning by building,<br/>solving real problems, and turning ideas into working digital experiences.</p></div><div className="timeline">{experience.map((item) => <article className="timeline-item" key={item.company}><span className="timeline-date">{item.date}</span><div><h3>{item.role}</h3><p className="timeline-company">{item.company}</p><p className="timeline-detail">{item.detail}</p></div><span className="timeline-mark" aria-hidden="true">↗</span></article>)}</div></section>
 
-        <section className="certifications-section" id="certifications" aria-labelledby="certifications-title"><div className="page-wrap certifications-layout"><div><p className="eyebrow">LEARNING & CREDENTIALS <span>04</span></p><h2 id="certifications-title">Certifications<span className="heading-period">.</span></h2></div><div className="certification-note"><span className="certification-icon" aria-hidden="true">✳</span><div><h3>Coming soon</h3><p>I’m putting this section together. Send me the certification names, issuing organizations, and completion dates, and I’ll add them here.</p></div></div></div></section>
+        <section className="certifications-section" id="certifications" aria-labelledby="certifications-title"><div className="page-wrap certifications-layout"><div><p className="eyebrow">LEARNING & CREDENTIALS <span>04</span></p><h2 id="certifications-title">Certifications<span className="heading-period">.</span></h2><p className="certifications-intro">Credentials and learning milestones.</p></div><div className="certification-list">{certifications.map((certification) => <article className="certification-card" key={certification.title}><span className="certification-icon" aria-hidden="true">✳</span><div className="certification-copy"><h3>{certification.title}</h3><p>{certification.issuer} <span>·</span> {certification.year}</p></div><a href={certification.href} target="_blank" rel="noreferrer">{certification.action} <Arrow diagonal /></a></article>)}</div></div></section>
 
         <section className="contact-section" id="contact"><div className="page-wrap contact-inner"><p className="eyebrow">GOT A GOOD ONE? <span>✳</span></p><h2>Let’s make<br/><em>something.</em></h2><div className="contact-bottom"><a className="contact-email" href="mailto:wtiebebedigha1@gmail.com">wtiebebedigha1@gmail.com <Arrow diagonal /></a><p>Open to thoughtful projects<br/>and good conversations.</p></div><div className="contact-socials"><a href={LINKEDIN} target="_blank" rel="noreferrer">LINKEDIN <Arrow diagonal /></a><a href={GITHUB} target="_blank" rel="noreferrer">GITHUB <Arrow diagonal /></a><a href="mailto:wtiebebedigha1@gmail.com">EMAIL <Arrow diagonal /></a></div></div></section>
       </main>
