@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import reiPortrait from './assets/rei.png';
 import './styles.css';
 import './profile-updates.css';
 
@@ -58,7 +59,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('All work');
   const closeMenu = () => setMenuOpen(false);
   const year = new Date().getFullYear();
-  const filteredProjects = activeCategory === 'All work' ? projects : projects.filter((project) => project.category === activeCategory);
+  const visibleGroups = activeCategory === 'All work' ? ['Apps', 'Web', 'Games', 'AI & data'] : [activeCategory];
 
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
@@ -73,14 +74,13 @@ export default function App() {
     <main id="main">
       <section className="hero page-wrap" id="top" aria-labelledby="hero-title">
         <div className="hero-topline"><span><i className="availability-dot"/> DEVELOPER / CREATIVE THINKER</span><span>PORT HARCOURT, NIGERIA <b>·</b> {year}</span></div>
-        <div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br/>digital <em>things</em><br/><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Developer, curious mind, and all-round maker. I build web and mobile experiences that bring ideas to life.</p><a className="hero-cta" href="#work">TAKE A LOOK AROUND <span>↓</span></a></div>
-        <div className="hero-decoration" aria-hidden="true"><span className="deco-sun"/><span className="deco-note">GOOD IDEAS<br/>GET MADE.</span><span className="deco-number">01—16</span></div><div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
+        <div className="hero-main"><div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br/>digital <em>things</em><br/><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Software developer building thoughtful web and mobile products, from first idea to launch.</p><div className="hero-actions"><a className="hero-cta" href="#work">EXPLORE MY WORK <span>↓</span></a><a className="hero-secondary" href="mailto:wtiebebedigha1@gmail.com">LET’S TALK <Arrow diagonal/></a></div></div><figure className="hero-portrait-wrap"><img className="hero-portrait" src={reiPortrait} alt="Portrait of Ware Tiebebedigha" /><figcaption>WARE TIEBEBEDIGHA <span>·</span> DEVELOPER</figcaption></figure></div><div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
       </section>
 
       <section className="work-section page-wrap" id="work" aria-labelledby="work-title">
         <div className="section-heading"><div><p className="eyebrow">A SELECTION OF THINGS I’VE MADE <span>✳</span></p><h2 id="work-title">Selected work<span className="heading-period">.</span></h2></div><p className="section-aside">Ideas, experiments, and products<br/>built with purpose and a little play.</p></div>
         <div className="category-bar" role="group" aria-label="Filter projects by category">{categories.map((category) => <button key={category} className={activeCategory === category ? 'category-button is-active' : 'category-button'} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}<span>{category === 'All work' ? projects.length : projects.filter((project) => project.category === category).length}</span></button>)}</div>
-        <div className="project-grid" aria-live="polite">{filteredProjects.map((project) => <ProjectCard key={project.repo} project={project} index={projects.indexOf(project)}/>)}</div><a className="all-work-link" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">THERE’S MORE WHERE THAT CAME FROM <Arrow diagonal/></a>
+        <div className="project-groups" aria-live="polite">{visibleGroups.map((group) => { const groupProjects = projects.filter((project) => project.category === group); return <section className="project-group" key={group} aria-labelledby={`group-${group.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}><div className="project-group-heading"><h3 id={`group-${group.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{group === 'Apps' ? 'Mobile & Applications' : group === 'Web' ? 'Web & Full-Stack' : group === 'Games' ? 'Games & Interactive' : 'AI, Machine Learning & Data'}</h3><span>{String(groupProjects.length).padStart(2, '0')} PROJECTS</span></div><div className="project-grid">{groupProjects.map((project) => <ProjectCard key={project.repo} project={project} index={projects.indexOf(project)}/>)}</div></section>; })}</div><a className="all-work-link" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">THERE’S MORE WHERE THAT CAME FROM <Arrow diagonal/></a>
       </section>
 
       <section className="about-section" id="about" aria-labelledby="about-title"><div className="page-wrap about-layout">
