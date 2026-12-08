@@ -9,11 +9,11 @@ const CPN_CERTIFICATE = 'https://drive.google.com/file/d/1qcUU6nFq1wLWSxlllDzZl4
 const categories = ['All work', 'Apps', 'Web', 'Games', 'AI & data'];
 
 const projects = [
-  { name: 'CycleSync', repo: 'pcos_tracker', category: 'Apps', type: 'Health · Mobile app', description: 'A Flutter companion for PCOS and cycle tracking, with symptom, medication, hydration, and mood tools.', tech: 'Flutter · Supabase', art: 'cycle', feature: true },
+  { name: 'Lunora', repo: 'pcos_tracker', category: 'Apps', type: 'Health · Mobile app', description: 'A wellness companion that tracks and predicts cycle patterns, with symptom, medication, hydration, sleep, and mood tools.', tech: 'Flutter · Supabase', art: 'cycle', feature: true },
   { name: 'Eventra', repo: 'Eventra', category: 'Apps', type: 'Events · Mobile app', description: 'A Flutter app connecting event planners and vendors with people looking to bring an event to life.', tech: 'Flutter · Firebase', art: 'eventra' },
   { name: 'Euro Rents', repo: 'euro_rents', category: 'Apps', type: 'Rentals · Mobile app', description: 'A Flutter project exploring rental discovery and housing experiences.', tech: 'Flutter · Dart', art: 'rents' },
-  { name: 'Medster Pharmacy', repo: 'Medster_Pharmacy', category: 'Apps', type: 'Health · Web application', description: 'A pharmacy-focused web project, built with JavaScript.', tech: 'JavaScript · Web', art: 'medster' },
-  { name: 'Expense Tracker', repo: 'expense_tracker', category: 'Apps', type: 'Personal finance · Web app', description: 'A JavaScript project for keeping track of expenses.', tech: 'JavaScript · CSS', art: 'expense' },
+  { name: 'Medster Pharmacy', repo: 'Medster_Pharmacy', category: 'Web', type: 'Health · Web application', description: 'A pharmacy-focused web project, built with JavaScript.', tech: 'JavaScript · Web', art: 'medster' },
+  { name: 'Expense Tracker', repo: 'expense_tracker', category: 'Web', type: 'Personal finance · Web app', description: 'A JavaScript project for keeping track of expenses.', tech: 'JavaScript · CSS', art: 'expense' },
   { name: 'BAABFest', repo: 'BAABFest', category: 'Web', type: 'Culture · Festival website', description: 'A digital home for the Benin Art & Books Festival and its community.', tech: 'JavaScript · SCSS', art: 'baab', feature: true },
   { name: 'Bravelion Holdings', repo: 'BravelionHoldings', category: 'Web', type: 'Business · Website', description: 'A client website built with React, focused on a clear and polished online presence.', tech: 'React · Vite', art: 'brave' },
   { name: 'ProbeWork', repo: 'probework', category: 'Web', type: 'Web · React project', description: 'A React and Vite website built as a frontend project.', tech: 'React · Vite', art: 'probe' },
