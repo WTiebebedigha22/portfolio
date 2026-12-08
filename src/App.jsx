@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import reiPortrait from './assets/rei.png';
 import './styles.css';
 import './profile-updates.css';
@@ -57,6 +57,31 @@ function ProjectCard({ project, index }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All work');
+  const [theme, setTheme] = useState(() => {
+    const saved = window.localStorage.getItem('portfolio-theme');
+    return saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  });
+  const [heroMode, setHeroMode] = useState(false);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+  const moveHero = (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--pointer-x', `${x * 18}px`);
+    event.currentTarget.style.setProperty('--pointer-y', `${y * 18}px`);
+    event.currentTarget.style.setProperty('--tilt-x', `${y * -5}deg`);
+    event.currentTarget.style.setProperty('--tilt-y', `${x * 6}deg`);
+  };
+  const resetHero = (event) => {
+    event.currentTarget.style.setProperty('--pointer-x', '0px');
+    event.currentTarget.style.setProperty('--pointer-y', '0px');
+    event.currentTarget.style.setProperty('--tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--tilt-y', '0deg');
+  };
   const closeMenu = () => setMenuOpen(false);
   const year = new Date().getFullYear();
   const visibleGroups = activeCategory === 'All work' ? ['Apps', 'Web', 'Games', 'AI & data'] : [activeCategory];
@@ -67,14 +92,14 @@ export default function App() {
       <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Ware Tiebebedigha, home"><span className="wordmark-symbol">W<span>.</span></span><span className="wordmark-name">Ware Tiebebedigha</span></a>
       <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
       <nav id="primary-nav" className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
-        <a href="#work" onClick={closeMenu}>Selected work <span>01</span></a><a href="#about" onClick={closeMenu}>About <span>02</span></a><a href="#experience" onClick={closeMenu}>Experience <span>03</span></a><a href="#certifications" onClick={closeMenu}>Certifications <span>04</span></a><a className="nav-social" href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal/></a>
+        <a href="#work" onClick={closeMenu}>Selected work <span>01</span></a><a href="#about" onClick={closeMenu}>About <span>02</span></a><a href="#experience" onClick={closeMenu}>Experience <span>03</span></a><a href="#certifications" onClick={closeMenu}>Certifications <span>04</span></a><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span><span className="theme-toggle-label">{theme === 'light' ? 'DARK' : 'LIGHT'}</span></button><a className="nav-social" href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal/></a>
       </nav>
     </div></header>
 
     <main id="main">
       <section className="hero page-wrap" id="top" aria-labelledby="hero-title">
         <div className="hero-topline"><span><i className="availability-dot"/> DEVELOPER / CREATIVE THINKER</span><span>PORT HARCOURT, NIGERIA <b>·</b> {year}</span></div>
-        <div className="hero-main"><div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br/>digital <em>things</em><br/><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Software developer building thoughtful web and mobile products, from first idea to launch.</p><div className="hero-actions"><a className="hero-cta" href="#work">EXPLORE MY WORK <span>↓</span></a><a className="hero-secondary" href="mailto:wtiebebedigha1@gmail.com">LET’S TALK <Arrow diagonal/></a></div></div><figure className="hero-portrait-wrap"><img className="hero-portrait" src={reiPortrait} alt="Portrait of Ware Tiebebedigha" /><figcaption>WARE TIEBEBEDIGHA <span>·</span> DEVELOPER</figcaption></figure></div><div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
+        <div className={`hero-main ${heroMode ? 'hero-main--playful' : ''}`} onPointerMove={moveHero} onPointerLeave={resetHero}><div className="hero-copy"><p className="hero-hello">Hello, I’m Ware <span>✳</span></p><h1 id="hero-title">I make<br/>digital <em>things</em><br/><span className="hero-stroke">happen.</span></h1><p className="hero-intro">Software developer building thoughtful web and mobile products, from first idea to launch.</p><div className="hero-actions"><a className="hero-cta" href="#work">EXPLORE MY WORK <span>↓</span></a><a className="hero-secondary" href="mailto:wtiebebedigha1@gmail.com">LET’S TALK <Arrow diagonal/></a><button className="hero-interaction" type="button" aria-pressed={heroMode} onClick={() => setHeroMode(!heroMode)}><span aria-hidden="true">{heroMode ? '✦' : '✳'}</span>{heroMode ? 'GOOD ENERGY: ON' : 'ACTIVATE THE VIBE'}</button></div></div><figure className="hero-portrait-wrap"><img className="hero-portrait" src={reiPortrait} alt="Portrait of Ware Tiebebedigha" /><figcaption>WARE TIEBEBEDIGHA <span>·</span> DEVELOPER</figcaption></figure></div><div className="hero-foot"><span>WEB · MOBILE · EXPERIMENTS</span><span>SCROLL A LITTLE <b>↓</b></span></div>
       </section>
 
       <section className="work-section page-wrap" id="work" aria-labelledby="work-title">
