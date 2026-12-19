@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/sitemap.xml
