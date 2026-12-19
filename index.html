@@ -13,7 +13,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ware Tiebebedigha — Portfolio" />
     <meta property="og:locale" content="en_NG" />
@@ -21,6 +20,8 @@
     <meta property="og:description" content="Flutter, React, full-stack development, games and AI. Explore selected projects and experience by Ware Tiebebedigha." />
     <meta property="og:url" content="https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/" />
     <meta property="og:image" content="https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Ware Tiebebedigha — Software Developer portfolio" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ware Tiebebedigha | Software Developer" />
@@ -62,6 +63,18 @@
             "author": { "@id": "https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/#person" }
           },
           {
+            "@type": "ItemList",
+            "@id": "https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/#selected-projects",
+            "name": "Selected software projects by Ware Tiebebedigha",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Lunora", "description": "Flutter and Supabase wellness application.", "url": "https://github.com/WTiebebedigha22/lunora" } },
+              { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Eventra", "description": "Flutter event-planning and coordination application.", "url": "https://github.com/WTiebebedigha22/Eventra" } },
+              { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Euro Rens", "description": "Flutter vehicle-rental application.", "url": "https://github.com/WTiebebedigha22/euro_rens" } },
+              { "@type": "ListItem", "position": 4, "item": { "@type": "CreativeWork", "name": "Bravelion Holdings", "url": "https://github.com/WTiebebedigha22/BravelionHoldings" } },
+              { "@type": "ListItem", "position": 5, "item": { "@type": "CreativeWork", "name": "Benin Art & Books Festival", "url": "https://github.com/WTiebebedigha22/BAABFest" } }
+            ]
+          },
+          {
             "@type": "ProfilePage",
             "@id": "https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/#profile",
             "url": "https://portfolio-topaz-pi-0vcr0ioghc.vercel.app/",
@@ -74,6 +87,21 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Ware Tiebebedigha — Software Developer in Nigeria</h1>
+        <p>Portfolio of a Nigerian software developer building Flutter mobile applications, React websites, full-stack products, games, and AI and machine-learning projects.</p>
+        <h2>Selected projects</h2>
+        <ul>
+          <li><a href="https://github.com/WTiebebedigha22/lunora">Lunora — Flutter and Supabase wellness application</a></li>
+          <li><a href="https://github.com/WTiebebedigha22/Eventra">Eventra — Flutter event-planning application</a></li>
+          <li><a href="https://github.com/WTiebebedigha22/euro_rens">Euro Rens — Flutter rental application</a></li>
+          <li><a href="https://github.com/WTiebebedigha22/BravelionHoldings">Bravelion Holdings — React website</a></li>
+          <li><a href="https://github.com/WTiebebedigha22/BAABFest">Benin Art &amp; Books Festival website</a></li>
+        </ul>
+        <p>Explore the source code on <a href="https://github.com/WTiebebedigha22">GitHub</a> or connect on <a href="https://www.linkedin.com/in/ware-tiebebedigha-526883246/">LinkedIn</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
