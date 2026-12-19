@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Ware Tiebebedigha — Software Developer</title>
+<desc id="desc">Portfolio covering mobile apps, web development, games and AI projects.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#080910"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="1000" cy="120" r="270" fill="#7c3aed" opacity=".15"/><circle cx="150" cy="610" r="300" fill="#a855f7" opacity=".1"/>
+<text x="90" y="115" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="25" letter-spacing="7">DEVELOPER / CREATIVE THINKER</text>
+<text x="85" y="300" fill="#fff" font-family="Arial,sans-serif" font-size="86" font-weight="700">Ware Tiebebedigha</text>
+<text x="92" y="390" fill="url(#accent)" font-family="Arial,sans-serif" font-size="42" font-weight="600">Software Developer &amp; Digital Product Builder</text>
+<text x="92" y="485" fill="#d4d4d8" font-family="Arial,sans-serif" font-size="27">Flutter · React · Full-stack · Games · AI</text>
+<path d="M92 535H1108" stroke="#a78bfa" stroke-opacity=".45" stroke-width="2"/><text x="92" y="580" fill="#a1a1aa" font-family="Arial,sans-serif" font-size="20">PORTFOLIO</text>
+</svg>
