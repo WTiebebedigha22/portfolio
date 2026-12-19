@@ -9,7 +9,7 @@ const CPN_CERTIFICATE = 'https://drive.google.com/file/d/1qcUU6nFq1wLWSxlllDzZl4
 const categories = ['All work', 'Apps', 'Web', 'Games', 'AI & data'];
 
 const projects = [
-  { name: 'Lunora', repo: 'pcos_tracker', category: 'Apps', type: 'Health · Mobile app', description: 'A wellness companion that tracks and predicts cycle patterns, with symptom, medication, hydration, sleep, and mood tools.', tech: 'Flutter · Supabase', art: 'cycle', feature: true },
+  { name: 'Lunora', repo: 'lunora', category: 'Apps', type: 'Health · Mobile app', description: 'A wellness companion that tracks and predicts cycle patterns, with symptom, medication, hydration, sleep, and mood tools.', tech: 'Flutter · Supabase', art: 'cycle', feature: true },
   { name: 'Eventra', repo: 'Eventra', category: 'Apps', type: 'Events · Mobile app', description: 'A Flutter app connecting event planners and vendors with people looking to bring an event to life.', tech: 'Flutter · Firebase', art: 'eventra' },
   { name: 'Euro Rents', repo: 'euro_rents', category: 'Apps', type: 'Rentals · Mobile app', description: 'A Flutter project exploring rental discovery and housing experiences.', tech: 'Flutter · Dart', art: 'rents' },
   { name: 'Medster Pharmacy', repo: 'Medster_Pharmacy', category: 'Web', type: 'Health · Web application', description: 'A pharmacy-focused web project, built with JavaScript.', tech: 'JavaScript · Web', art: 'medster' },
