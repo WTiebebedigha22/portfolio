@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer } from 'vite';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const vite = await createServer({
@@ -21,9 +21,13 @@ try {
     throw new Error('Could not find the application root in dist/index.html');
   }
 
-  const prerendered = html.replace(root, `<div id="root">${markup}</div>`);
+  const assetFiles = await readdir(resolve('dist/assets'));
+  const portraitAsset = assetFiles.find((file) => /^rei-[a-zA-Z0-9_-]+\\.(png|jpe?g|webp)$/i.test(file));
+  if (!portraitAsset) throw new Error('Could not locate the bundled Rei portrait in dist/assets');
+  const markupWithBundledAssets = markup.replaceAll('/src/assets/rei.png', `/assets/${portraitAsset}`);
+  const prerendered = html.replace(root, `<div id="root">${markupWithBundledAssets}</div>`);
   await writeFile(outputPath, prerendered);
-  console.log(`Prerendered portfolio HTML (${markup.length.toLocaleString()} characters).`);
+  console.log(`Prerendered portfolio HTML (${markupWithBundledAssets.length.toLocaleString()} characters); portrait: ${portraitAsset}.`);
 } finally {
   await vite.close();
 }
