@@ -22,7 +22,7 @@ try {
   }
 
   const assetFiles = await readdir(resolve('dist/assets'));
-  const portraitAsset = assetFiles.find((file) => /^rei-[a-zA-Z0-9_-]+\\.(png|jpe?g|webp)$/i.test(file));
+  const portraitAsset = assetFiles.find((file) => file.startsWith('rei-') && /\.(png|jpe?g|webp)$/i.test(file));
   if (!portraitAsset) throw new Error('Could not locate the bundled Rei portrait in dist/assets');
   const markupWithBundledAssets = markup.replaceAll('/src/assets/rei.png', `/assets/${portraitAsset}`);
   const prerendered = html.replace(root, `<div id="root">${markupWithBundledAssets}</div>`);
