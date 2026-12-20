@@ -57,11 +57,15 @@ function ProjectCard({ project, index }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All work');
-  const [theme, setTheme] = useState(() => {
-    const saved = window.localStorage.getItem('portfolio-theme');
-    return saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  });
+  // Keep the first render deterministic so server HTML and hydration match.
+  const [theme, setTheme] = useState('light');
   const [heroMode, setHeroMode] = useState(false);
+  useEffect(() => {
+    const saved = window.localStorage.getItem('portfolio-theme');
+    const preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (preferred !== theme) setTheme(preferred);
+  }, []);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem('portfolio-theme', theme);
